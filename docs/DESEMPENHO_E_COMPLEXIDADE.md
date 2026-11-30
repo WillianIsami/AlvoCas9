@@ -111,13 +111,19 @@ de vários tamanhos, com cinco padrões PAM diferentes e com bases desconhecidas
    única vez, converte cada código IUPAC no conjunto de bases aceitas e compara
    posição a posição. É a referência legível da regra e permanece no código.
 3. **Expressão regular com lookahead**, em `find_pam_positions`. Compila o
-   padrão uma vez em `(?=[ACGT][G][G])` e deixa a varredura para o autômato da
-   biblioteca `re`. O lookahead não consome caracteres, o que preserva a
-   detecção de PAMs sobrepostos. É a implementação usada pelo pipeline.
+   padrão uma vez em `(?=[ACGT][G][G])` e deixa a varredura para o mecanismo de
+   expressões regulares da biblioteca `re`, implementado em código nativo. O
+   lookahead não consome caracteres, o que preserva a detecção de PAMs
+   sobrepostos. É a implementação usada pelo pipeline.
 
 A complexidade assintótica das três é a mesma, `O(n · m)`. O que muda é a
 constante: a terceira executa o laço em código nativo, enquanto as duas
 primeiras executam um laço do interpretador Python a cada base.
+
+O `re` do CPython compila o padrão para bytecode de uma máquina de retrocesso, executada em C. Autômatos finitos de verdade
+aparecem em implementações como a RE2 e a `regex` do Rust. O ganho medido aqui
+vem de o laço de comparação rodar em código nativo, e não de uma conversão do
+padrão para autômato.
 
 ## Resultados medidos
 
@@ -132,17 +138,21 @@ demais tamanhos.
 | Expressão regular com lookahead | 5,75 | 34.758 | 69,7× |
 
 Os tempos absolutos variam de uma execução para outra, e as razões variam
-junto. Em execuções sucessivas na mesma máquina, a varredura direta ficou
-entre 1,9 e 2,4 vezes mais rápida que a versão inicial, e a expressão regular,
-entre 41 e 70 vezes. O que deve ser citado é a ordem de grandeza, e não um
-número específico: a varredura direta é cerca de **duas vezes** mais rápida, e
-a expressão regular, cerca de **uma ordem de grandeza e meia**.
+junto. Em execuções sucessivas nesta máquina, a varredura direta já ficou entre
+1,9 e 2,6 vezes mais rápida que a versão inicial, e a expressão regular, entre
+41 e 70 vezes. Essas faixas descrevem o que foi observado em um só ambiente e
+**não são limites**: uma reexecução em 30/11/2026 devolveu 2,6 e 44,8 vezes, e
+em outra máquina os valores se deslocam de novo. O que deve ser citado é a ordem
+de grandeza, e não um número específico: a varredura direta é cerca de **duas
+vezes** mais rápida, e a expressão regular, de **uma a duas ordens de
+grandeza**.
 
 A separação em três versões mostra de onde vem cada parte do ganho. Remover a
 revalidação redundante do padrão explica um fator próximo de 2, obtido sem
-mudar o algoritmo. Trocar o laço do interpretador pelo autômato da biblioteca
-explica todo o resto, e também não muda o algoritmo: as três implementações
-percorrem a sequência uma vez e comparam `m` posições por base.
+mudar o algoritmo. Trocar o laço do interpretador pelo mecanismo de expressões
+regulares da biblioteca, que executa em código nativo, explica todo o resto, e
+também não muda o algoritmo: as três implementações percorrem a sequência uma
+vez e comparam `m` posições por base.
 
 Para a extração completa de candidatos nas duas fitas, que inclui reverso
 complementar, busca, recorte dos protospacers, cálculo do sítio de corte e da

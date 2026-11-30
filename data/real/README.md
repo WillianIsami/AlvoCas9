@@ -41,6 +41,22 @@ identificador sistemático do gene é **YOR128C**.
 | Alfabeto | apenas A, C, G e T, sem bases ambíguas |
 | GC | 40,21% |
 
+### Conversão para coordenadas do cromossomo
+
+O `YOR128C` fica na fita menos do cromossomo XV, e a sequência foi entregue já
+na orientação codificante. O arquivo é, portanto, o complemento reverso do
+intervalo informado acima, que está em coordenadas da fita direta. Para cruzar
+uma posição deste arquivo com um navegador genômico:
+
+```text
+posicao_cromossomo = 566192 - posicao_no_arquivo
+```
+
+A posição 1 do arquivo equivale à 566191 do cromossomo, e a posição 1.716, à
+564476. Em consequência, as fitas que o pipeline reporta são relativas a este
+arquivo e não ao cromossomo: a fita que ele chama de direta é a codificante do
+gene, que no cromossomo XV é a fita menos.
+
 ### Integridade
 
 | Item | SHA-256 |

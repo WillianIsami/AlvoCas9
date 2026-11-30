@@ -82,10 +82,15 @@ def find_pam_positions(sequence: str, pattern: str) -> list[int]:
     """Retorna indices 0-based de PAMs, permitindo sobreposicao.
 
     Implementacao usada pelo pipeline. O padrao e compilado uma unica vez e a
-    varredura e feita pelo automato da biblioteca ``re``, percorrendo a
-    sequencia uma vez. A complexidade continua sendo O(n * m), com n igual ao
-    tamanho da sequencia e m ao tamanho do padrao, mas a constante e muito
-    menor do que na comparacao posicao a posicao feita em Python.
+    varredura e feita pelo mecanismo de expressoes regulares da biblioteca
+    ``re``, implementado em codigo nativo, percorrendo a sequencia uma vez. A
+    complexidade continua sendo O(n * m), com n igual ao tamanho da sequencia e
+    m ao tamanho do padrao, mas a constante e muito menor do que na comparacao
+    posicao a posicao feita em Python.
+
+    O ``re`` do CPython nao constroi um automato finito: ele compila o padrao
+    para bytecode de uma maquina de retrocesso, executada em C. O ganho vem de
+    esse laco rodar em codigo nativo, nao de uma conversao para automato.
 
     O resultado e identico ao de ``find_pam_positions_by_scan``, o que e
     verificado por teste de equivalencia.
