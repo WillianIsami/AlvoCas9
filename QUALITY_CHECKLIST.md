@@ -56,9 +56,13 @@ O repositório contém somente o projeto de software, seus testes, exemplos de e
 - `data/examples/exemplo_com_erros.fasta`
 - `data/examples/exemplo_sem_pam.fasta`
 - `data/real/ADE2_scerevisiae.fasta`
+- `data/real/CAN1_scerevisiae.fasta`
+- `data/real/URA3_scerevisiae.fasta`
+- `data/real/HIS3_scerevisiae.fasta`
 - `data/real/README.md`
 - `scripts/run_example.py`
 - `scripts/gerar_figura_arquitetura.py`
+- `scripts/gerar_figura_saidas.py`
 - `scripts/benchmark_busca_pam.py`
 - `scripts/verificar_coordenadas.py`
 
@@ -77,8 +81,11 @@ O repositório contém somente o projeto de software, seus testes, exemplos de e
 - `docs/DESEMPENHO_E_COMPLEXIDADE.md`
 - `docs/DESEMPENHO_MEDIDO.md`
 - `docs/figuras/arquitetura_pipeline.png`
+- `docs/figuras/estrutura_saidas.png`
 
 ## Comandos testados
+
+Medido em 15 de dezembro de 2026.
 
 Testes automatizados:
 
@@ -89,7 +96,7 @@ python -m pytest --cov=alvocas9 --cov-report=term
 Resultado:
 
 ```text
-119 passed in 32.74s, com 99% de cobertura
+139 passed in 17.00s, com 99% de cobertura
 ```
 
 Validação FASTA:
@@ -119,25 +126,29 @@ Resultado:
 - todos os arquivos esperados foram gerados;
 - resumo da execução impresso no terminal.
 
-Análise da sequência biológica real:
+Análise das sequências biológicas reais:
 
 ```bash
 python -m alvocas9 analyze --input data/real/ADE2_scerevisiae.fasta --output results/ade2
+python -m alvocas9 analyze --input data/real/CAN1_scerevisiae.fasta --output results/can1
+python -m alvocas9 analyze --input data/real/URA3_scerevisiae.fasta --output results/ura3
+python -m alvocas9 analyze --input data/real/HIS3_scerevisiae.fasta --output results/his3
 ```
 
-Resultado:
+Resultado, com as quatro execuções sem erro nem aviso de validação:
 
-```text
-Sequencias lidas: 1
-Avisos de validacao: 0
-PAMs encontrados: 142
-Candidatos extraidos: 140
-  aprovado nos filtros básicos: 80
-  requer cautela: 60
-```
+| Gene | Tamanho | GC | PAMs | Candidatos | Aprovados | Cautela | Descartados |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADE2 | 1.716 pb | 40,21% | 142 | 140 | 80 | 60 | 2 |
+| CAN1 | 1.773 pb | 41,06% | 180 | 180 | 98 | 82 | 0 |
+| URA3 | 804 pb | 43,28% | 81 | 79 | 52 | 27 | 2 |
+| HIS3 | 663 pb | 49,02% | 76 | 75 | 58 | 17 | 1 |
 
-- validação sem erros nem avisos;
-- 2 PAMs descartados por falta de bases antes deles;
+- validação sem erros nem avisos nos quatro arquivos;
+- os PAMs descartados são os que ficam perto do início de uma fita, onde não há
+  20 bases antes deles;
+- a contagem de PAMs por fita é igual à contagem de dinucleotídeos `GG` e `CC`
+  da sequência, nos quatro genes, e isso é verificado sem tolerância;
 - números protegidos por `tests/test_real_sequence.py`.
 
 Verificação independente das coordenadas:
@@ -149,7 +160,7 @@ python scripts/verificar_coordenadas.py
 Resultado:
 
 ```text
-TOTAL: 405 candidato(s) conferido(s), 0 divergencia(s).
+TOTAL: 739 candidato(s) conferido(s), 0 divergencia(s).
 RESULTADO: OK. Todas as coordenadas conferem com a sequencia original.
 ```
 
@@ -173,6 +184,17 @@ python scripts/gerar_figura_arquitetura.py
 Resultado:
 
 - `docs/figuras/arquitetura_pipeline.png` gravado.
+
+Geração da figura da estrutura de saída:
+
+```bash
+python scripts/gerar_figura_saidas.py
+```
+
+Resultado:
+
+- `docs/figuras/estrutura_saidas.png` gravado;
+- estrutura lida de `docs/resultados_referencia/ade2`: 5 diretórios, 14 arquivos.
 
 Parâmetros inválidos:
 

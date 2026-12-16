@@ -111,15 +111,28 @@ Arquivo propositalmente inválido para testar validação.
 
 Arquivo válido sem candidatos esperados.
 
-## Sequência biológica real
+## Sequências biológicas reais
 
-Além dos exemplos sintéticos, o projeto inclui uma sequência pública curada em
-`data/real/ADE2_scerevisiae.fasta`: o gene ADE2 de *Saccharomyces cerevisiae*,
-com 1.716 pares de base. A procedência, os checksums e as verificações feitas
-estão em `data/real/README.md`.
+Além dos exemplos sintéticos, o projeto inclui quatro sequências públicas
+curadas em `data/real/`, todas de *Saccharomyces cerevisiae* S288C, obtidas do
+Ensembl release 116, assembly R64-1-1:
+
+| Arquivo | Gene | Tamanho | GC |
+| --- | --- | --- | --- |
+| `ADE2_scerevisiae.fasta` | ADE2 (YOR128C) | 1.716 pb | 40,21% |
+| `CAN1_scerevisiae.fasta` | CAN1 (YEL063C) | 1.773 pb | 41,06% |
+| `URA3_scerevisiae.fasta` | URA3 (YEL021W) | 804 pb | 43,28% |
+| `HIS3_scerevisiae.fasta` | HIS3 (YOR202W) | 663 pb | 49,02% |
+
+A procedência, os checksums e as verificações feitas em cada uma estão em
+`data/real/README.md`.
 
 ```powershell
 python -m alvocas9 analyze --input data/real/ADE2_scerevisiae.fasta --output results/ade2
+```
+
+```powershell
+python -m alvocas9 analyze --input data/real/HIS3_scerevisiae.fasta --output results/his3
 ```
 
 ## Interpretação das saídas

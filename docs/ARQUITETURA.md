@@ -36,6 +36,14 @@ A mesma visão geral está disponível como figura em
 `scripts/gerar_figura_arquitetura.py`. A figura é produzida por script, e não
 desenhada à mão, para poder ser regerada quando a estrutura mudar.
 
+A estrutura dos arquivos de saída tem a figura correspondente em
+`docs/figuras/estrutura_saidas.png`, gerada por
+`scripts/gerar_figura_saidas.py`. Esse script lê os nomes dos arquivos do
+diretório `docs/resultados_referencia/ade2`, de modo que o desenho não pode
+divergir do que o pipeline grava: se uma saída for acrescentada ou removida,
+regerar a figura basta, e o script falha se encontrar um subdiretório que ele
+não conhece.
+
 ## Módulos e responsabilidades
 
 `src/alvocas9/cli.py`

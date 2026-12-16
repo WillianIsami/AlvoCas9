@@ -130,13 +130,75 @@ na fita codificante, e por isso a fita direta oferece mais sítios.
 
 Três conclusões:
 
-1. A busca não está perdendo nem inventando sítios, porque o número encontrado
-   corresponde ao previsto a partir da composição da própria sequência.
+1. A busca encontra a quantidade esperada da composição da própria sequência,
+   o que é compatível com uma busca que não perde nem inventa sítios. Note que
+   isso é compatibilidade, e não prova: a seção seguinte mostra por quê.
 2. A quantidade de candidatos depende fortemente da composição de bases do
    alvo, e não apenas do seu tamanho. Estimativas baseadas em DNA uniforme
    superestimam o resultado em mais de 50% para este gene.
 3. A assimetria entre as fitas é esperada e tem explicação quantitativa, o que
    evita interpretá-la como defeito do pipeline.
+
+## O que outros três genes mostraram
+
+Em 15 de dezembro de 2026 o mesmo confronto foi repetido em CAN1, URA3 e HIS3,
+documentados em `data/real/README.md`. O resultado **corrigiu a leitura acima**:
+
+| Gene | GC | Previsto | Observado | Desvio |
+| --- | --- | --- | --- | --- |
+| ADE2 | 40,21% | 139,5 | 142 | +1,8% |
+| CAN1 | 41,06% | 149,6 | 180 | +20,4% |
+| URA3 | 43,28% | 79,3 | 81 | +2,2% |
+| HIS3 | 49,02% | 80,1 | 76 | −5,1% |
+
+O acordo de 1,8% do ADE2 **não é típico**. Na fita direta do CAN1 o desvio
+chega a +31,3%, e a causa é mensurável: o modelo supõe que as posições são
+independentes, de modo que a chance de duas guaninas consecutivas seria `f(G)²`,
+e o CAN1 tem 103 dinucleotídeos `GG` onde essa conta prevê 78,4. O excesso é
+propriedade da sequência, não defeito da busca. No HIS3 ocorre o inverso, com
+déficit de 14,5% de `GG`.
+
+O modelo probabilístico, portanto, serve para **flagrar erro de ordem de
+grandeza**, e não para conferir contagem.
+
+### A verificação que é exata
+
+Existe uma identidade que dispensa estimativa e pode ser conferida sem executar
+o pipeline:
+
+- um PAM `NGG` na fita direta é um `GG` que tenha **pelo menos uma base antes**
+  de si, porque sem ela não há posição para o `N`;
+- na fita reversa complementar, é um `CC` que tenha **pelo menos uma base
+  depois**.
+
+Contando os dinucleotídeos diretamente na sequência:
+
+| Gene | `GG` com base antes | PAMs na fita + | `CC` com base depois | PAMs na fita − |
+| --- | --- | --- | --- | --- |
+| ADE2 | 80 | 80 | 62 | 62 |
+| CAN1 | 103 | 103 | 77 | 77 |
+| URA3 | 60 | 60 | 21 | 21 |
+| HIS3 | 39 | 39 | 37 | 37 |
+
+A igualdade vale nos quatro genes, sem exceção. Está escrita como teste
+automatizado em `tests/test_real_sequence.py`, **sem nenhuma tolerância**, e é
+ela, e não o modelo probabilístico, que confirma que a busca não perde nem
+duplica sítios.
+
+### Efeito da faixa fixa de GC
+
+O segundo resultado que só um conjunto de genes revela:
+
+| Gene | GC do gene | Candidatos fora da faixa de 40% a 60% |
+| --- | --- | --- |
+| CAN1 | 41,06% | 79 de 180 (43,9%) |
+| ADE2 | 40,21% | 55 de 140 (39,3%) |
+| URA3 | 43,28% | 26 de 79 (32,9%) |
+| HIS3 | 49,02% | 11 de 75 (14,7%) |
+
+A proporção cai conforme o GC do gene sobe. A faixa fixa não está medindo uma
+propriedade do candidato, e sim a distância entre a composição do gene e a faixa
+escolhida.
 
 ## Interpretação conservadora
 
@@ -156,8 +218,7 @@ de três pares de base antes do PAM. É um valor calculado, não medido.
 
 ## Reprodutibilidade
 
-A execução pode ser repetida com o arquivo versionado em
-`data/real/ADE2_scerevisiae.fasta`, cujo conteúdo é conferível pelo SHA-256
-registrado em `data/real/README.md`. O pipeline é determinístico: a mesma
+A execução pode ser repetida com os arquivos versionados em `data/real/`, cujo
+conteúdo é conferível pelos SHA-256 registrados em `data/real/README.md`. O pipeline é determinístico: a mesma
 entrada com os mesmos parâmetros produz exatamente as mesmas saídas, com
 exceção do carimbo de data e hora do relatório.

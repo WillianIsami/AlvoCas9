@@ -116,10 +116,14 @@ As regras são `target_length` maior ou igual a 1, GC entre 0 e 100 com
 `min-gc` não maior que `max-gc`, `max-homopolymer` maior ou igual a 1 e
 `min-sequence-length` maior ou igual a 1.
 
-## Executar sobre a sequência real
+## Executar sobre as sequências reais
 
-O projeto inclui uma sequência biológica pública curada, o gene ADE2 de
-*Saccharomyces cerevisiae*, com procedência registrada em `data/real/README.md`:
+O projeto inclui quatro sequências biológicas públicas curadas, todas de
+*Saccharomyces cerevisiae* S288C e com procedência registrada em
+`data/real/README.md`: ADE2 (1.716 pb, GC 40,21%), CAN1 (1.773 pb, GC 41,06%),
+URA3 (804 pb, GC 43,28%) e HIS3 (663 pb, GC 49,02%). A faixa de GC é
+proposital: o número de sítios que uma sequência oferece depende da composição
+de bases, e um gene só não mostra o quanto essa dependência pesa.
 
 ```bash
 python -m alvocas9 analyze --input data/real/ADE2_scerevisiae.fasta --output results/ade2
@@ -169,7 +173,8 @@ results/
 - `docs/ARQUITETURA.md`: organização dos módulos e fluxo de dados.
 - `docs/DESEMPENHO_E_COMPLEXIDADE.md`: análise de complexidade e medições de desempenho.
 - `docs/RESULTADO_SEQUENCIA_REAL.md`: execução sobre o gene ADE2 de levedura.
-- `data/real/README.md`: procedência e integridade da sequência pública usada.
+- `data/real/README.md`: procedência e integridade das quatro sequências
+  públicas usadas.
 - `docs/DESEMPENHO_MEDIDO.md`: tabelas geradas pelo script de benchmark.
 - `docs/LIMITACOES_ETICAS_E_TECNICAS.md`: limites técnicos e éticos do MVP.
 - `docs/REFERENCIAS_BASE.md`: fontes de referência usadas para embasar o projeto.
