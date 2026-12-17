@@ -1,11 +1,11 @@
 {
   "upload_type": "software",
-  "title": "AlvoCas9: pipeline in silico para triagem e caracterizacao de potenciais sitios-alvo CRISPR-Cas9 em sequencias genicas no formato FASTA",
-  "description": "<p>Pipeline in silico, exploratorio e academico, escrito em Python, para validacao de sequencias no formato FASTA, triagem inicial de potenciais sitios-alvo compativeis com SpCas9 (padrao PAM NGG), extracao de caracteristicas dos candidatos e geracao de relatorios tecnicos.</p><p>A busca percorre as duas fitas e reporta coordenadas 1-based inclusivas mapeadas para a sequencia original. O protospacer e extraido a 5' do PAM, premissa valida para SpCas9 e declarada na documentacao. Para cada candidato sao calculados GC%, homopolimeros, posicao relativa na sequencia, sitio de corte e um score heuristico que ordena a leitura do relatorio e nao prediz eficiencia. As saidas sao gravadas em CSV, JSON, BED, graficos PNG, log e relatorios em HTML e Markdown, com um registro de procedencia por execucao contendo parametros, versao do software, versao do interpretador, data e codigo de verificacao da entrada.</p><p>Nao e ferramenta clinica, terapeutica nem diagnostica, e nao recomenda guias para uso experimental. Os candidatos que produz sao candidatos in silico sujeitos a filtros basicos.</p><p>Software desenvolvido como Trabalho de Conclusao de Curso do Bacharelado em Ciencia da Computacao da Universidade de Marilia.</p>",
+  "title": "AlvoCas9: pipeline in silico para triagem e caracterização de potenciais sítios-alvo CRISPR-Cas9 em sequências gênicas no formato FASTA",
+  "description": "<p>Pipeline in silico, exploratório e acadêmico, escrito em Python, para validação de sequências no formato FASTA, triagem inicial de potenciais sítios-alvo compatíveis com SpCas9 (padrão PAM NGG), extração de características dos candidatos e geração de relatórios técnicos.</p><p>A busca percorre as duas fitas e reporta coordenadas 1-based inclusivas mapeadas para a sequência original. O protospacer é extraído a 5' do PAM, premissa válida para SpCas9 e declarada na documentação. Para cada candidato são calculados GC%, homopolímeros, posição relativa na sequência, sítio de corte e um score heurístico que ordena a leitura do relatório e não prediz eficiência. As saídas são gravadas em CSV, JSON, BED, gráficos PNG, log e relatórios em HTML e Markdown, com um registro de procedência por execução contendo parâmetros, versão do software, versão do interpretador, data e código de verificação da entrada.</p><p>Não é ferramenta clínica, terapêutica nem diagnóstica, e não recomenda guias para uso experimental. Os candidatos que produz são candidatos in silico sujeitos a filtros básicos.</p><p>Software desenvolvido como Trabalho de Conclusão de Curso do Bacharelado em Ciência da Computação da Universidade de Marília.</p>",
   "creators": [
     {
       "name": "Willian Isami",
-      "affiliation": "Universidade de Marilia"
+      "affiliation": "Universidade de Marília"
     }
   ],
   "license": "MIT",
@@ -15,10 +15,10 @@
   "keywords": [
     "CRISPR-Cas9",
     "SpCas9",
-    "bioinformatica",
+    "bioinformática",
     "FASTA",
     "pipeline computacional",
-    "analise in silico",
+    "análise in silico",
     "reprodutibilidade"
   ]
 }
