@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o conforme os metadados abaixo."
+title: "AlvoCas9: pipeline in silico para triagem e caracterizacao de potenciais sitios-alvo CRISPR-Cas9 em sequencias genicas no formato FASTA"
+abstract: >-
+  Pipeline in silico, exploratorio e academico, escrito em Python, para
+  validacao de sequencias no formato FASTA, triagem inicial de potenciais
+  sitios-alvo compativeis com SpCas9 (padrao PAM NGG), extracao de
+  caracteristicas dos candidatos e geracao de relatorios tecnicos. Nao e
+  ferramenta clinica, terapeutica nem diagnostica.
+type: software
+authors:
+  - family-names: Isami
+    given-names: Willian
+    affiliation: Universidade de Marilia
+license: MIT
+version: 1.0.0
+date-released: 2026-12-16
+repository-code: "https://github.com/WillianIsami/AlvoCas9"
+keywords:
+  - CRISPR-Cas9
+  - SpCas9
+  - bioinformatica
+  - FASTA
+  - pipeline computacional
+  - analise in silico
+  - reprodutibilidade

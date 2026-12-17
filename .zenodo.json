@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "title": "AlvoCas9: pipeline in silico para triagem e caracterizacao de potenciais sitios-alvo CRISPR-Cas9 em sequencias genicas no formato FASTA",
+  "description": "<p>Pipeline in silico, exploratorio e academico, escrito em Python, para validacao de sequencias no formato FASTA, triagem inicial de potenciais sitios-alvo compativeis com SpCas9 (padrao PAM NGG), extracao de caracteristicas dos candidatos e geracao de relatorios tecnicos.</p><p>A busca percorre as duas fitas e reporta coordenadas 1-based inclusivas mapeadas para a sequencia original. O protospacer e extraido a 5' do PAM, premissa valida para SpCas9 e declarada na documentacao. Para cada candidato sao calculados GC%, homopolimeros, posicao relativa na sequencia, sitio de corte e um score heuristico que ordena a leitura do relatorio e nao prediz eficiencia. As saidas sao gravadas em CSV, JSON, BED, graficos PNG, log e relatorios em HTML e Markdown, com um registro de procedencia por execucao contendo parametros, versao do software, versao do interpretador, data e codigo de verificacao da entrada.</p><p>Nao e ferramenta clinica, terapeutica nem diagnostica, e nao recomenda guias para uso experimental. Os candidatos que produz sao candidatos in silico sujeitos a filtros basicos.</p><p>Software desenvolvido como Trabalho de Conclusao de Curso do Bacharelado em Ciencia da Computacao da Universidade de Marilia.</p>",
+  "creators": [
+    {
+      "name": "Willian Isami",
+      "affiliation": "Universidade de Marilia"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "por",
+  "version": "1.0.0",
+  "keywords": [
+    "CRISPR-Cas9",
+    "SpCas9",
+    "bioinformatica",
+    "FASTA",
+    "pipeline computacional",
+    "analise in silico",
+    "reprodutibilidade"
+  ]
+}
