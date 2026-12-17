@@ -2,7 +2,7 @@
 
 **Projeto:** AlvoCas9
 
-**Data e hora da execução:** 2026-11-26 17:01:15 -03
+**Data e hora da execução:** 2026-12-17 00:07:02 -03
 
 **Arquivo analisado:** `data\real\ADE2_scerevisiae.fasta`
 
